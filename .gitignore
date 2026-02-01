@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Packaging/build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local tooling
+.coverage
+htmlcov/
+
+# Generated reports (verification runs)
+reports/verification_*.json
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

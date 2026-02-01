@@ -1,0 +1,47 @@
+name: Verify System Integrity
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"  # Weekly on Monday at midnight UTC
+  workflow_dispatch:     # Allow manual trigger
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gitlab-sync
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Get all history
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      
+      - name: Run verification script
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_USERNAME: ${{ vars.GITLAB_USERNAME }}
+          GITLAB_AUTHOR_QUERY: ${{ vars.GITLAB_AUTHOR_QUERY }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+          python -m gitlab_sync verify
+      
+      - name: Upload verification report
+        uses: actions/upload-artifact@v2
+        with:
+          name: verification-report
+          path: reports/verification_*.json
+          retention-days: 30 
