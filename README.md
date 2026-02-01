@@ -30,7 +30,7 @@ Add these repository secrets:
 This repo uses the built-in GitHub Actions `GITHUB_TOKEN` to push mirror commits back to the repo
 (workflows request `contents: write`).
 
-### 2) Recommended repository variables
+### 2) Required repository variables
 Add these repository variables (Settings → Secrets and variables → Actions → Variables):
 - `GITLAB_USERNAME`: your GitLab username
 
